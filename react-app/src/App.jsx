@@ -73,28 +73,62 @@ export default function App() {
     setActiveDay(day);
   };
 
+  const handleSwitchDay = (day) => {
+    if (day === activeDay) return;
+    pendingPrintDayRef.current = null;
+    setActiveDay(day);
+  };
+
   return (
     <>
       <header className="toolbar" role="banner">
-        <button
-          className={`btn-print${activeDay === 'day1' ? ' btn-active' : ' btn-secondary'}`}
-          type="button"
-          onClick={() => handleDownloadPdf('day1')}
-          disabled={loading && pendingPrintDayRef.current === 'day1'}
-        >
-          <DownloadIcon />
-          Download Day 1 PDF
-        </button>
+        <div className="toolbar-left">
+          <div className="day-switcher" role="tablist" aria-label="Select directory day">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeDay === 'day1'}
+              className={`btn-day${activeDay === 'day1' ? ' btn-day-active' : ''}`}
+              onClick={() => handleSwitchDay('day1')}
+            >
+              Day 1
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeDay === 'day2'}
+              className={`btn-day${activeDay === 'day2' ? ' btn-day-active' : ''}`}
+              onClick={() => handleSwitchDay('day2')}
+            >
+              Day 2
+            </button>
+          </div>
+          <span className="toolbar-viewing">
+            {!loading && !error && delegates.length > 0 && `${delegates.length} pages`}
+          </span>
+        </div>
 
-        <button
-          className={`btn-print${activeDay === 'day2' ? ' btn-active' : ' btn-secondary'}`}
-          type="button"
-          onClick={() => handleDownloadPdf('day2')}
-          disabled={loading && pendingPrintDayRef.current === 'day2'}
-        >
-          <DownloadIcon />
-          Download Day 2 PDF
-        </button>
+        <div className="toolbar-right">
+          <button
+            className={`btn-print${activeDay === 'day1' ? ' btn-active' : ' btn-secondary'}`}
+            type="button"
+            onClick={() => handleDownloadPdf('day1')}
+            disabled={loading && pendingPrintDayRef.current === 'day1'}
+          >
+            <DownloadIcon />
+            Download Day 1 PDF
+          </button>
+
+          <button
+            className={`btn-print${activeDay === 'day2' ? ' btn-active' : ' btn-secondary'}`}
+            type="button"
+            onClick={() => handleDownloadPdf('day2')}
+            disabled={loading && pendingPrintDayRef.current === 'day2'}
+          >
+            <DownloadIcon />
+            Download Day 2 PDF
+          </button>
+        </div>
       </header>
 
       <main className="document-stack">
@@ -110,7 +144,12 @@ export default function App() {
         {!loading &&
           !error &&
           delegates.map((delegate, index) => (
-            <DirectoryPage key={`${activeDay}-${delegate.id}`} delegate={delegate} pageNumber={index + 1} />
+            <DirectoryPage
+              key={`${activeDay}-${delegate.id}`}
+              delegate={delegate}
+              pageNumber={index + 1}
+              dayLabel={DAY_CONFIG[activeDay].label}
+            />
           ))}
       </main>
     </>

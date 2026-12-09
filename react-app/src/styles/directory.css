@@ -47,9 +47,77 @@ body {
   z-index: 1000;
 }
 
+.toolbar-left {
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.day-switcher {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  padding: 3px;
+  gap: 3px;
+}
+
+.btn-day {
+  background: transparent;
+  color: #CBD5E1;
+  border: none;
+  border-radius: 4px;
+  padding: 5px 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.btn-day:hover {
+  color: #FFFFFF;
+}
+
+.btn-day-active {
+  background: var(--cyan-bar);
+  color: #0F172A;
+}
+
+.btn-day-active:hover {
+  color: #0F172A;
+}
+
+.toolbar-viewing {
+  color: #CBD5E1;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
 .btn-secondary {
   background: #FFFFFF;
   color: #0F172A;
+}
+
+/* Screen-only day label above each page (hidden in print/PDF) */
+.page-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.page-label {
+  width: var(--page-w);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-primary);
 }
 
 .btn-print {
@@ -125,7 +193,7 @@ body {
   object-fit: contain;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.92;
+  opacity: 50%;
 }
 
 /* ── Hero Banner Region ── */
@@ -396,7 +464,8 @@ body {
     margin: 0;
   }
 
-  .toolbar {
+  .toolbar,
+  .page-label {
     display: none !important;
   }
 

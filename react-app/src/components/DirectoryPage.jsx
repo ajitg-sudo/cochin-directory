@@ -37,12 +37,14 @@ function SocialRow({ label, url }) {
   );
 }
 
-export default function DirectoryPage({ delegate, pageNumber }) {
+export default function DirectoryPage({ delegate, pageNumber, dayLabel }) {
   const hasPhone = delegate.phone && delegate.phone !== 'NA';
   const hasEmail = delegate.email && delegate.email !== 'NA';
 
   return (
-    <article className="page" id={delegate.id} aria-label={`Page ${pageNumber}: ${delegate.name}`}>
+    <div className="page-group">
+    <div className="page-label">{dayLabel} · Page {pageNumber}</div>
+    <article className="page" id={delegate.id} aria-label={`${dayLabel} Page ${pageNumber}: ${delegate.name}`}>
       <img className="page-watermark" src={`${BASE}assets/image7.png`} alt="" />
 
       <section className="hero">
@@ -135,5 +137,6 @@ export default function DirectoryPage({ delegate, pageNumber }) {
         <img src={`${BASE}assets/image8.png`} alt="www.showgrrid.com — Showgrid Signature Connection" />
       </footer>
     </article>
+    </div>
   );
 }
