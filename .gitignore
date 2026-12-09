@@ -3,3 +3,7 @@ react-app/node_modules/
 .DS_Store
 Thumbs.db
 *.log
+
+# Root-level working files (not part of the deployed react-app)
+/index.html
+/assets/
