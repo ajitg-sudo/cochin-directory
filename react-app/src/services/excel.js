@@ -93,18 +93,24 @@ function getFallbackPhoto(name) {
   return DUMMY_MALE_PHOTO;
 }
 
-function buildImageIndex(images) {
+function buildImageIndex(images, { forceFrame = false } = {}) {
   const exactMap = new Map();
   const tokenList = [];
 
-  for (const img of images) {
+  // Process pre-framed first, then raw (needsFrame) so newly added portraits win collisions
+  const ordered = [...images].sort(
+    (a, b) => Number(Boolean(a.needsFrame)) - Number(Boolean(b.needsFrame))
+  );
+
+  for (const img of ordered) {
     if (/^dummy-(male|female)$/i.test(img.stem)) continue;
     const resolvedPath = withBase(img.path);
+    const needsFrame = forceFrame || Boolean(img.needsFrame);
     const key = normalizeNameKey(img.stem);
-    if (key) exactMap.set(key, resolvedPath);
+    if (key) exactMap.set(key, { path: resolvedPath, needsFrame });
     const tokens = tokenizeName(img.stem);
     if (tokens.length >= 2) {
-      tokenList.push({ tokens, path: resolvedPath });
+      tokenList.push({ tokens, path: resolvedPath, needsFrame });
     }
   }
 
@@ -113,7 +119,7 @@ function buildImageIndex(images) {
 
 const IMAGE_INDEX_BY_DAY = {
   day1: buildImageIndex(PORTRAIT_IMAGES),
-  day2: buildImageIndex(DAY2_PORTRAIT_IMAGES),
+  day2: buildImageIndex(DAY2_PORTRAIT_IMAGES, { forceFrame: true }),
 };
 
 function findMatchingPhoto(name, day = 'day1') {
@@ -122,11 +128,11 @@ function findMatchingPhoto(name, day = 'day1') {
   }
 
   const index = IMAGE_INDEX_BY_DAY[day] || IMAGE_INDEX_BY_DAY.day1;
-  const needsFrame = day === 'day2';
 
   const key = normalizeNameKey(name);
   if (key && index.exactMap.has(key)) {
-    return { photo: index.exactMap.get(key), needsFrame };
+    const hit = index.exactMap.get(key);
+    return { photo: hit.path, needsFrame: hit.needsFrame };
   }
 
   // Fallback: all tokens (2+ words) of the image filename appear in the person's name
@@ -134,7 +140,7 @@ function findMatchingPhoto(name, day = 'day1') {
   if (nameTokens.size >= 2) {
     for (const entry of index.tokenList) {
       if (entry.tokens.every((tok) => nameTokens.has(tok))) {
-        return { photo: entry.path, needsFrame };
+        return { photo: entry.path, needsFrame: entry.needsFrame };
       }
     }
   }

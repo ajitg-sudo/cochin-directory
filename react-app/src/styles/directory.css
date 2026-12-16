@@ -367,7 +367,11 @@ body {
 .social-list {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 0;
+}
+
+.social-row {
+  line-height: 1.2;
 }
 
 .social-row strong {
