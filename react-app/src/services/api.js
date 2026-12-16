@@ -71,7 +71,8 @@ export function mapVisitorToDelegate(visitor, index) {
   const name = cleanText(visitor.contactPerson) || 'NA';
   const company = cleanText(visitor.companyName) || 'NA';
   const phone = cleanText(visitor.mobileNumber) || 'NA';
-  const email = cleanText(visitor.email) || 'NA';
+  const emailRaw = cleanText(visitor.email);
+  const email = emailRaw ? emailRaw.toLowerCase() : 'NA';
 
   const projectsList = parseListField(visitor.projects2026);
   const projectTypesList = parseListField(visitor.projectTypes);

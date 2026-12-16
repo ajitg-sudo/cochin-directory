@@ -4,7 +4,13 @@ import { PORTRAIT_IMAGES, DAY2_PORTRAIT_IMAGES } from '../data/imageManifest';
 const BASE = import.meta.env.BASE_URL;
 
 function withBase(path) {
-  return `${BASE}${path.replace(/^\/+/, '')}`;
+  // Encode each path segment so filenames with spaces (e.g. "BIBIN BABU.png") load on deploy
+  const clean = path.replace(/^\/+/, '');
+  const encoded = clean
+    .split('/')
+    .map((segment) => encodeURIComponent(segment))
+    .join('/');
+  return `${BASE}${encoded}`;
 }
 
 const EXCEL_PATHS = {
@@ -203,7 +209,8 @@ function mapRowToDelegate(row, index, day) {
   const name = cleanText(row['Contact Person']) || 'NA';
   const company = cleanText(row['Company Name']) || 'NA';
   const phone = cleanText(row['Mobile Number']) || 'NA';
-  const email = cleanText(row['Email']) || 'NA';
+  const emailRaw = cleanText(row['Email']);
+  const email = emailRaw ? emailRaw.toLowerCase() : 'NA';
 
   const projectsList = parseListField(row['Projects 2026']);
   const projectTypesList = parseListField(row['Project Types']);
