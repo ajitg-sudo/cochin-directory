@@ -51,8 +51,20 @@ export default function DirectoryPage({ delegate, pageNumber, dayLabel }) {
         <img className="banner-graphic" src={`${BASE}assets/image4.png`} alt="Navig8 Header Banner" />
 
         {delegate.photo && (
-          <div className="portrait-wrap">
-            <img src={delegate.photo} alt={delegate.name} />
+          <div className={`portrait-wrap${delegate.needsFrame ? ' portrait-wrap--framed' : ''}`}>
+            {delegate.needsFrame ? (
+              <>
+                <img className="portrait-photo" src={delegate.photo} alt={delegate.name} />
+                <img
+                  className="portrait-frame"
+                  src={`${BASE}assets/image-frame.png`}
+                  alt=""
+                  aria-hidden="true"
+                />
+              </>
+            ) : (
+              <img src={delegate.photo} alt={delegate.name} />
+            )}
           </div>
         )}
 

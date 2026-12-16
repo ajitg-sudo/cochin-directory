@@ -232,6 +232,31 @@ body {
   display: block;
 }
 
+.portrait-wrap--framed {
+  overflow: hidden;
+  /* Clip outer purple/white background of image-frame.png to match Day 1's transparent contour */
+  clip-path: path('M 25 1 L 198 1 A 23.5 23.5 0 0 1 221 24.5 L 221 217.5 A 23.5 23.5 0 0 1 198 241 L 63 241 A 24 24 0 0 1 40.5 222 L 1.5 31 A 24 24 0 0 1 25 1 Z');
+}
+
+.portrait-wrap--framed .portrait-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  z-index: 1;
+}
+
+.portrait-wrap--framed .portrait-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  z-index: 2;
+}
+
 .identity-ribbon {
   position: absolute;
   top: 84px;

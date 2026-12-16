@@ -97,8 +97,16 @@ export const PORTRAIT_IMAGES = [
     "path": "/assets/day-1-images/Ashraf.png"
   },
   {
+    "stem": "ASHRAF ALI",
+    "path": "/assets/day-1-images/ASHRAF ALI.png"
+  },
+  {
     "stem": "At-FAHEEM-MOOSA",
     "path": "/assets/day-1-images/At-FAHEEM-MOOSA.png"
+  },
+  {
+    "stem": "BIBIN BABU",
+    "path": "/assets/day-1-images/BIBIN BABU.png"
   },
   {
     "stem": "Clinton-Thomas",
@@ -387,5 +395,445 @@ export const PORTRAIT_IMAGES = [
   {
     "stem": "sumayya k a",
     "path": "/assets/day-1-images/sumayya k a.png"
+  }
+];
+
+// Auto-generated manifest of Day 2 portrait images in public/assets/day-2-images
+export const DAY2_PORTRAIT_IMAGES = [
+  {
+    "stem": "abhidas Sivanandan",
+    "path": "/assets/day-2-images/abhidas Sivanandan.jpg"
+  },
+  {
+    "stem": "Abhijith",
+    "path": "/assets/day-2-images/Abhijith.jpeg"
+  },
+  {
+    "stem": "Abhilash",
+    "path": "/assets/day-2-images/Abhilash.jpg"
+  },
+  {
+    "stem": "Aiswarya R Panicker",
+    "path": "/assets/day-2-images/Aiswarya R Panicker.jpeg"
+  },
+  {
+    "stem": "AJIN ARAVIND",
+    "path": "/assets/day-2-images/AJIN ARAVIND.jpeg"
+  },
+  {
+    "stem": "Akbar Cholakkal",
+    "path": "/assets/day-2-images/Akbar Cholakkal.jpg"
+  },
+  {
+    "stem": "AKHILESH M S",
+    "path": "/assets/day-2-images/AKHILESH M S.png"
+  },
+  {
+    "stem": "Akhilesh U",
+    "path": "/assets/day-2-images/Akhilesh U.jpeg"
+  },
+  {
+    "stem": "Akshay kumar",
+    "path": "/assets/day-2-images/Akshay kumar.jpeg"
+  },
+  {
+    "stem": "Albert Jose",
+    "path": "/assets/day-2-images/Albert Jose.jpeg"
+  },
+  {
+    "stem": "Anil",
+    "path": "/assets/day-2-images/Anil.png"
+  },
+  {
+    "stem": "Anoop Damodaran",
+    "path": "/assets/day-2-images/Anoop Damodaran.jpeg"
+  },
+  {
+    "stem": "Anoop john",
+    "path": "/assets/day-2-images/Anoop john.jpeg"
+  },
+  {
+    "stem": "Antony jibin",
+    "path": "/assets/day-2-images/Antony jibin.jpg"
+  },
+  {
+    "stem": "ANTONY P F",
+    "path": "/assets/day-2-images/ANTONY P F.jpeg"
+  },
+  {
+    "stem": "Arun B R",
+    "path": "/assets/day-2-images/Arun B R.jpg"
+  },
+  {
+    "stem": "Arun Kumar S",
+    "path": "/assets/day-2-images/Arun Kumar S.jpg"
+  },
+  {
+    "stem": "Ashiq Samad",
+    "path": "/assets/day-2-images/Ashiq Samad.jpeg"
+  },
+  {
+    "stem": "Ashok N",
+    "path": "/assets/day-2-images/Ashok N.jpg"
+  },
+  {
+    "stem": "Aswin cp",
+    "path": "/assets/day-2-images/Aswin cp.jpeg"
+  },
+  {
+    "stem": "ATHUL N",
+    "path": "/assets/day-2-images/ATHUL N.jpeg"
+  },
+  {
+    "stem": "AYYAPPADAS V.K",
+    "path": "/assets/day-2-images/AYYAPPADAS V.K.jpg"
+  },
+  {
+    "stem": "Bijinosh",
+    "path": "/assets/day-2-images/Bijinosh.jpg"
+  },
+  {
+    "stem": "Chinnu Mohanan",
+    "path": "/assets/day-2-images/Chinnu Mohanan.png"
+  },
+  {
+    "stem": "DAVIS MATHEW",
+    "path": "/assets/day-2-images/DAVIS MATHEW.jpg"
+  },
+  {
+    "stem": "Donn Thomas",
+    "path": "/assets/day-2-images/Donn Thomas.jpg"
+  },
+  {
+    "stem": "DR CHRISTUDAS",
+    "path": "/assets/day-2-images/DR CHRISTUDAS.jpeg"
+  },
+  {
+    "stem": "Eapen C Mathew",
+    "path": "/assets/day-2-images/Eapen C Mathew.jpg"
+  },
+  {
+    "stem": "EY Shaji",
+    "path": "/assets/day-2-images/EY Shaji.png"
+  },
+  {
+    "stem": "Faisal K S",
+    "path": "/assets/day-2-images/Faisal K S.jpg"
+  },
+  {
+    "stem": "Faizal M Asan",
+    "path": "/assets/day-2-images/Faizal M Asan.jpg"
+  },
+  {
+    "stem": "Farzin Razi",
+    "path": "/assets/day-2-images/Farzin Razi.jpg"
+  },
+  {
+    "stem": "Fazal Muhammed",
+    "path": "/assets/day-2-images/Fazal Muhammed.jpeg"
+  },
+  {
+    "stem": "George Kurian",
+    "path": "/assets/day-2-images/George Kurian.jpg"
+  },
+  {
+    "stem": "GIGY JOSEPH",
+    "path": "/assets/day-2-images/GIGY JOSEPH.jpg"
+  },
+  {
+    "stem": "Haji S Nazar",
+    "path": "/assets/day-2-images/Haji S Nazar.jpg"
+  },
+  {
+    "stem": "Jabir",
+    "path": "/assets/day-2-images/Jabir.jpg"
+  },
+  {
+    "stem": "James Antony Fernandez",
+    "path": "/assets/day-2-images/James Antony Fernandez.jpeg"
+  },
+  {
+    "stem": "Jamseera K M",
+    "path": "/assets/day-2-images/Jamseera K M.png"
+  },
+  {
+    "stem": "Jaseem k",
+    "path": "/assets/day-2-images/Jaseem k.jpg"
+  },
+  {
+    "stem": "Javad",
+    "path": "/assets/day-2-images/Javad.jpeg"
+  },
+  {
+    "stem": "Jerin",
+    "path": "/assets/day-2-images/Jerin.jpg"
+  },
+  {
+    "stem": "Joby Joseph",
+    "path": "/assets/day-2-images/Joby Joseph.jpg"
+  },
+  {
+    "stem": "Joffy Pullockaran",
+    "path": "/assets/day-2-images/Joffy Pullockaran.jpeg"
+  },
+  {
+    "stem": "JYOTHISH U",
+    "path": "/assets/day-2-images/JYOTHISH U.jpeg"
+  },
+  {
+    "stem": "K. R SAJEEV",
+    "path": "/assets/day-2-images/K. R SAJEEV.jpg"
+  },
+  {
+    "stem": "Laiju PM",
+    "path": "/assets/day-2-images/Laiju PM.jpg"
+  },
+  {
+    "stem": "Linesh Job",
+    "path": "/assets/day-2-images/Linesh Job.jpeg"
+  },
+  {
+    "stem": "Melson George",
+    "path": "/assets/day-2-images/Melson George.jpg"
+  },
+  {
+    "stem": "Mithun Gurikkala valappil",
+    "path": "/assets/day-2-images/Mithun Gurikkala valappil.jpg"
+  },
+  {
+    "stem": "Mohammed Shakeel",
+    "path": "/assets/day-2-images/Mohammed Shakeel.jpeg"
+  },
+  {
+    "stem": "Muhammad Faisal",
+    "path": "/assets/day-2-images/Muhammad Faisal.jpg"
+  },
+  {
+    "stem": "Muhammad Mirshad T",
+    "path": "/assets/day-2-images/Muhammad Mirshad T.jpeg"
+  },
+  {
+    "stem": "MUHAMMAD SALIH AK",
+    "path": "/assets/day-2-images/MUHAMMAD SALIH AK.jpg"
+  },
+  {
+    "stem": "Muhammed Siyad",
+    "path": "/assets/day-2-images/Muhammed Siyad.jpg"
+  },
+  {
+    "stem": "Nandhu Krishna",
+    "path": "/assets/day-2-images/Nandhu Krishna.jpeg"
+  },
+  {
+    "stem": "Nezardeen. M",
+    "path": "/assets/day-2-images/Nezardeen. M.jpg"
+  },
+  {
+    "stem": "Nigil sotter",
+    "path": "/assets/day-2-images/Nigil sotter.jpeg"
+  },
+  {
+    "stem": "Niyaz T",
+    "path": "/assets/day-2-images/Niyaz T.jpg"
+  },
+  {
+    "stem": "Prabhu s",
+    "path": "/assets/day-2-images/Prabhu s.jpeg"
+  },
+  {
+    "stem": "Pramod Varma",
+    "path": "/assets/day-2-images/Pramod Varma.jpg"
+  },
+  {
+    "stem": "Prem Kumar V K",
+    "path": "/assets/day-2-images/Prem Kumar V K.jpg"
+  },
+  {
+    "stem": "Rajesh ks",
+    "path": "/assets/day-2-images/Rajesh ks.jpeg"
+  },
+  {
+    "stem": "Rajesh S",
+    "path": "/assets/day-2-images/Rajesh S.jpg"
+  },
+  {
+    "stem": "Ramachandran Giriesh",
+    "path": "/assets/day-2-images/Ramachandran Giriesh.jpg"
+  },
+  {
+    "stem": "Rashanth G",
+    "path": "/assets/day-2-images/Rashanth G.jpeg"
+  },
+  {
+    "stem": "Rasheed M",
+    "path": "/assets/day-2-images/Rasheed M.jpeg"
+  },
+  {
+    "stem": "Ratheeshkumarkp",
+    "path": "/assets/day-2-images/Ratheeshkumarkp.jpg"
+  },
+  {
+    "stem": "Rekesh Rk",
+    "path": "/assets/day-2-images/Rekesh Rk.jpg"
+  },
+  {
+    "stem": "Rengeth R.U",
+    "path": "/assets/day-2-images/Rengeth R.U.png"
+  },
+  {
+    "stem": "Renju Thomas",
+    "path": "/assets/day-2-images/Renju Thomas.jpg"
+  },
+  {
+    "stem": "Riyasudheen B",
+    "path": "/assets/day-2-images/Riyasudheen B.jpg"
+  },
+  {
+    "stem": "SADIK ALI",
+    "path": "/assets/day-2-images/SADIK ALI.jpeg"
+  },
+  {
+    "stem": "Safwan P M",
+    "path": "/assets/day-2-images/Safwan P M.jpg"
+  },
+  {
+    "stem": "SAGAR SHAREEF",
+    "path": "/assets/day-2-images/SAGAR SHAREEF.jpg"
+  },
+  {
+    "stem": "Sahal Ashraf",
+    "path": "/assets/day-2-images/Sahal Ashraf.jpeg"
+  },
+  {
+    "stem": "Sainudheen S",
+    "path": "/assets/day-2-images/Sainudheen S.jpeg"
+  },
+  {
+    "stem": "Sajith s s",
+    "path": "/assets/day-2-images/Sajith s s.jpeg"
+  },
+  {
+    "stem": "Sallojan V R",
+    "path": "/assets/day-2-images/Sallojan V R.jpeg"
+  },
+  {
+    "stem": "Salman k",
+    "path": "/assets/day-2-images/Salman k.jpeg"
+  },
+  {
+    "stem": "Sanil CM",
+    "path": "/assets/day-2-images/Sanil CM.jpeg"
+  },
+  {
+    "stem": "Santhosh A",
+    "path": "/assets/day-2-images/Santhosh A.jpeg"
+  },
+  {
+    "stem": "Sasikumar K",
+    "path": "/assets/day-2-images/Sasikumar K.jpeg"
+  },
+  {
+    "stem": "Savad",
+    "path": "/assets/day-2-images/Savad.jpg"
+  },
+  {
+    "stem": "Sebastian Jacob",
+    "path": "/assets/day-2-images/Sebastian Jacob.jpg"
+  },
+  {
+    "stem": "Shahan H",
+    "path": "/assets/day-2-images/Shahan H.png"
+  },
+  {
+    "stem": "Shameer K. Ummer",
+    "path": "/assets/day-2-images/Shameer K. Ummer.jpeg"
+  },
+  {
+    "stem": "Shamlal",
+    "path": "/assets/day-2-images/Shamlal.jpeg"
+  },
+  {
+    "stem": "SHEREEF M",
+    "path": "/assets/day-2-images/SHEREEF M.jpg"
+  },
+  {
+    "stem": "Sherfudeen C M",
+    "path": "/assets/day-2-images/Sherfudeen C M.jpg"
+  },
+  {
+    "stem": "Shibu",
+    "path": "/assets/day-2-images/Shibu.jpeg"
+  },
+  {
+    "stem": "Shubh",
+    "path": "/assets/day-2-images/Shubh.jpg"
+  },
+  {
+    "stem": "Sonudas",
+    "path": "/assets/day-2-images/Sonudas.jpg"
+  },
+  {
+    "stem": "SOORAJ K",
+    "path": "/assets/day-2-images/SOORAJ K.jpg"
+  },
+  {
+    "stem": "Sreehari",
+    "path": "/assets/day-2-images/Sreehari.jpeg"
+  },
+  {
+    "stem": "Sreejith VS",
+    "path": "/assets/day-2-images/Sreejith VS.jpg"
+  },
+  {
+    "stem": "Srivatsa Acharya",
+    "path": "/assets/day-2-images/Srivatsa Acharya.jpg"
+  },
+  {
+    "stem": "SUBISHNATH P",
+    "path": "/assets/day-2-images/SUBISHNATH P.jpeg"
+  },
+  {
+    "stem": "SUDHEER P S",
+    "path": "/assets/day-2-images/SUDHEER P S.jpg"
+  },
+  {
+    "stem": "Sudheer r",
+    "path": "/assets/day-2-images/Sudheer r.jpg"
+  },
+  {
+    "stem": "Sunny George Thannickal",
+    "path": "/assets/day-2-images/Sunny George Thannickal.jpg"
+  },
+  {
+    "stem": "Thankachan MM",
+    "path": "/assets/day-2-images/Thankachan MM.jpg"
+  },
+  {
+    "stem": "Unnikrishan",
+    "path": "/assets/day-2-images/Unnikrishan.png"
+  },
+  {
+    "stem": "Vakkachan George",
+    "path": "/assets/day-2-images/Vakkachan George.jpg"
+  },
+  {
+    "stem": "Vijay Karol",
+    "path": "/assets/day-2-images/Vijay Karol.jpeg"
+  },
+  {
+    "stem": "Vijesh V",
+    "path": "/assets/day-2-images/Vijesh V.jpg"
+  },
+  {
+    "stem": "Vinodkumar PC",
+    "path": "/assets/day-2-images/Vinodkumar PC.jpg"
+  },
+  {
+    "stem": "Vipin cp",
+    "path": "/assets/day-2-images/Vipin cp.jpg"
+  },
+  {
+    "stem": "Vishnu G Unnithan",
+    "path": "/assets/day-2-images/Vishnu G Unnithan.png"
   }
 ];

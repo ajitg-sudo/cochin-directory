@@ -1,5 +1,5 @@
 import * as XLSX from 'xlsx';
-import { PORTRAIT_IMAGES } from '../data/imageManifest';
+import { PORTRAIT_IMAGES, DAY2_PORTRAIT_IMAGES } from '../data/imageManifest';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -87,39 +87,53 @@ function getFallbackPhoto(name) {
   return DUMMY_MALE_PHOTO;
 }
 
-const IMAGE_EXACT_MAP = new Map();
-const IMAGE_TOKEN_LIST = [];
+function buildImageIndex(images) {
+  const exactMap = new Map();
+  const tokenList = [];
 
-for (const img of PORTRAIT_IMAGES) {
-  if (/^dummy-(male|female)$/i.test(img.stem)) continue;
-  const resolvedPath = withBase(img.path);
-  const key = normalizeNameKey(img.stem);
-  if (key) IMAGE_EXACT_MAP.set(key, resolvedPath);
-  const tokens = tokenizeName(img.stem);
-  if (tokens.length >= 2) {
-    IMAGE_TOKEN_LIST.push({ tokens, path: resolvedPath });
+  for (const img of images) {
+    if (/^dummy-(male|female)$/i.test(img.stem)) continue;
+    const resolvedPath = withBase(img.path);
+    const key = normalizeNameKey(img.stem);
+    if (key) exactMap.set(key, resolvedPath);
+    const tokens = tokenizeName(img.stem);
+    if (tokens.length >= 2) {
+      tokenList.push({ tokens, path: resolvedPath });
+    }
   }
+
+  return { exactMap, tokenList };
 }
 
-function findMatchingPhoto(name) {
-  if (!name || name === 'NA') return DUMMY_MALE_PHOTO;
+const IMAGE_INDEX_BY_DAY = {
+  day1: buildImageIndex(PORTRAIT_IMAGES),
+  day2: buildImageIndex(DAY2_PORTRAIT_IMAGES),
+};
+
+function findMatchingPhoto(name, day = 'day1') {
+  if (!name || name === 'NA') {
+    return { photo: DUMMY_MALE_PHOTO, needsFrame: false };
+  }
+
+  const index = IMAGE_INDEX_BY_DAY[day] || IMAGE_INDEX_BY_DAY.day1;
+  const needsFrame = day === 'day2';
 
   const key = normalizeNameKey(name);
-  if (key && IMAGE_EXACT_MAP.has(key)) {
-    return IMAGE_EXACT_MAP.get(key);
+  if (key && index.exactMap.has(key)) {
+    return { photo: index.exactMap.get(key), needsFrame };
   }
 
   // Fallback: all tokens (2+ words) of the image filename appear in the person's name
   const nameTokens = new Set(tokenizeName(name));
   if (nameTokens.size >= 2) {
-    for (const entry of IMAGE_TOKEN_LIST) {
+    for (const entry of index.tokenList) {
       if (entry.tokens.every((tok) => nameTokens.has(tok))) {
-        return entry.path;
+        return { photo: entry.path, needsFrame };
       }
     }
   }
 
-  return getFallbackPhoto(name);
+  return { photo: getFallbackPhoto(name), needsFrame: false };
 }
 
 function cleanText(value) {
@@ -178,7 +192,7 @@ function normalizeSocial(value) {
   return cleaned;
 }
 
-function mapRowToDelegate(row, index) {
+function mapRowToDelegate(row, index, day) {
   const rawProfile = cleanText(row['Visitor Profile']);
   const otherProfile = cleanText(row['Visitor Profile Other']);
   const role =
@@ -203,6 +217,7 @@ function mapRowToDelegate(row, index) {
     .map((group) => group.join(', '));
 
   const totalProductChars = productGroups.join(' | ').length;
+  const { photo, needsFrame } = findMatchingPhoto(name, day);
 
   return {
     id: `page-${index + 1}`,
@@ -211,7 +226,8 @@ function mapRowToDelegate(row, index) {
     company,
     phone,
     email,
-    photo: findMatchingPhoto(name),
+    photo,
+    needsFrame,
     socials: {
       personalInstagram: normalizeSocial(row['Personal Insta']),
       companyInstagram: normalizeSocial(row['Firm Insta']),
@@ -243,5 +259,5 @@ export async function fetchExcelDelegates(day = 'day1', signal) {
     .filter((row) =>
       Object.values(row).some((val) => cleanText(val) !== '')
     )
-    .map(mapRowToDelegate);
+    .map((row, index) => mapRowToDelegate(row, index, day));
 }
