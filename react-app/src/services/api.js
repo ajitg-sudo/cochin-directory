@@ -73,6 +73,9 @@ export function mapVisitorToDelegate(visitor, index) {
   const phone = cleanText(visitor.mobileNumber) || 'NA';
   const emailRaw = cleanText(visitor.email);
   const email = emailRaw ? emailRaw.toLowerCase() : 'NA';
+  const websiteRaw = cleanText(visitor.website);
+  const website =
+    websiteRaw && websiteRaw.toUpperCase() !== 'NA' ? websiteRaw : null;
 
   const projectsList = parseListField(visitor.projects2026);
   const projectTypesList = parseListField(visitor.projectTypes);
@@ -94,6 +97,7 @@ export function mapVisitorToDelegate(visitor, index) {
     company,
     phone,
     email,
+    website,
     socials: {
       personalInstagram: normalizeUrl(visitor.personalInsta),
       companyInstagram: normalizeUrl(visitor.firmInsta),

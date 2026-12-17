@@ -204,6 +204,12 @@ function normalizeSocial(value) {
   return cleaned;
 }
 
+function normalizeWebsite(value) {
+  const cleaned = cleanText(value);
+  if (!cleaned || cleaned.toUpperCase() === 'NA') return null;
+  return cleaned;
+}
+
 function mapRowToDelegate(row, index, day) {
   const rawProfile = cleanText(row['Visitor Profile']);
   const otherProfile = cleanText(row['Visitor Profile Other']);
@@ -217,6 +223,7 @@ function mapRowToDelegate(row, index, day) {
   const phone = cleanText(row['Mobile Number']) || 'NA';
   const emailRaw = cleanText(row['Email']);
   const email = emailRaw ? emailRaw.toLowerCase() : 'NA';
+  const website = normalizeWebsite(row['Website']);
 
   const projectsList = parseListField(row['Projects 2026']);
   const projectTypesList = parseListField(row['Project Types']);
@@ -239,6 +246,7 @@ function mapRowToDelegate(row, index, day) {
     company,
     phone,
     email,
+    website,
     photo,
     needsFrame,
     socials: {

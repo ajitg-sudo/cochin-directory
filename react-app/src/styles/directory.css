@@ -352,7 +352,14 @@ body {
   color: var(--ink-body);
 }
 
+.contact-primary {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
 .contact-primary a,
+.website-row a,
 .social-row a {
   color: var(--link-color);
   text-decoration: none;
@@ -360,8 +367,13 @@ body {
 }
 
 .contact-primary a:hover,
+.website-row a:hover,
 .social-row a:hover {
   text-decoration: underline;
+}
+
+.website-row {
+  line-height: 1.2;
 }
 
 .social-list {

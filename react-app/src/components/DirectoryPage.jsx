@@ -37,9 +37,22 @@ function SocialRow({ label, url }) {
   );
 }
 
+function websiteHref(website) {
+  if (!website) return null;
+  if (/^https?:\/\//i.test(website)) return website;
+  // Skip emails / free text; only link domain-like values
+  if (/\s/.test(website) || website.includes('@')) return null;
+  if (/^www\./i.test(website) || /^[a-z0-9-]+(\.[a-z0-9-]+)+/i.test(website)) {
+    return `https://${website.replace(/^\/+/, '')}`;
+  }
+  return null;
+}
+
 export default function DirectoryPage({ delegate, pageNumber, dayLabel }) {
   const hasPhone = delegate.phone && delegate.phone !== 'NA';
   const hasEmail = delegate.email && delegate.email !== 'NA';
+  const website = delegate.website || null;
+  const websiteLink = websiteHref(website);
 
   return (
     <div className="page-group">
@@ -99,6 +112,17 @@ export default function DirectoryPage({ delegate, pageNumber, dayLabel }) {
                 <span className="na-val">NA</span>
               )}
             </div>
+            {website && (
+              <div className="website-row">
+                {websiteLink ? (
+                  <a href={websiteLink} target="_blank" rel="noopener noreferrer">
+                    {website}
+                  </a>
+                ) : (
+                  <span>{website}</span>
+                )}
+              </div>
+            )}
           </div>
 
           <div className="social-list">
