@@ -256,8 +256,13 @@ function mapRowToDelegate(row, index, day) {
 }
 
 export async function fetchExcelDelegates(day = 'day1', signal) {
-  const path = EXCEL_PATHS[day] || EXCEL_PATHS.day1;
-  const response = await fetch(path, { signal });
+  const basePath = EXCEL_PATHS[day] || EXCEL_PATHS.day1;
+  // Bust CDN/browser cache so newly deployed Excel rows always load
+  const path = `${basePath}?v=${encodeURIComponent(import.meta.env.VITE_BUILD_ID || '1')}`;
+  const response = await fetch(path, {
+    signal,
+    cache: 'no-store',
+  });
   if (!response.ok) {
     throw new Error(`Failed to load Excel file (${response.status})`);
   }

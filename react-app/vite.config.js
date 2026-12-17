@@ -3,6 +3,9 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   base: '/cochin-directory/',
+  define: {
+    'import.meta.env.VITE_BUILD_ID': JSON.stringify(Date.now().toString()),
+  },
   plugins: [react()],
   server: {
     watch: {
